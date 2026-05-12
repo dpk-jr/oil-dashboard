@@ -1,4 +1,4 @@
-# Crude Terminal — Oil Price Dashboard
+# Crude Terminal — Oil Price Dashboard 
 
 A professional, dark-themed trading-style dashboard for crude oil, built with **React + Vite + TypeScript + Tailwind + Recharts**. It runs instantly with zero API keys thanks to a deterministic mock data layer — drop in a real data source later without touching the UI.
 
