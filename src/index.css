@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg-900 text-fg font-sans antialiased;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(245, 158, 11, 0.06), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(34, 197, 94, 0.04), transparent 60%),
+    #0a0d12;
+}
+
+/* Thin scrollbars */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #1e2433;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #2a3145;
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-800/70 border border-line rounded-xl shadow-card backdrop-blur-sm;
+  }
+  .card-header {
+    @apply flex items-center justify-between px-4 py-3 border-b border-line;
+  }
+  .card-title {
+    @apply text-sm font-semibold tracking-wide text-fg;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium;
+  }
+  .pill-up {
+    @apply pill bg-up/10 text-up border border-up/20;
+  }
+  .pill-down {
+    @apply pill bg-down/10 text-down border border-down/20;
+  }
+  .pill-neutral {
+    @apply pill bg-bg-700 text-fg-muted border border-line;
+  }
+  .tab {
+    @apply px-2.5 py-1 text-xs font-medium rounded-md text-fg-muted hover:text-fg hover:bg-bg-700 transition;
+  }
+  .tab-active {
+    @apply bg-bg-600 text-fg;
+  }
+  .stat-label {
+    @apply text-[11px] uppercase tracking-wider text-fg-muted;
+  }
+  .stat-value {
+    @apply font-mono text-lg text-fg;
+  }
+  .mono {
+    @apply font-mono tabular-nums;
+  }
+}
+
+/* Subtle pulsing "live" dot */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.9); }
+}
+.live-dot {
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+/* Marquee (ticker) */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 60s linear infinite;
+}
